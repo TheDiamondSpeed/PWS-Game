@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="PWS-Game"
-run/main_scene="uid://bgw8hx7rwipbt"
+run/main_scene="uid://dp8t0yv2cmvx0"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
