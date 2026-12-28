@@ -1,8 +1,9 @@
 extends CanvasLayer
 
-const CELL_SIZE = Vector2(10, 14)
-const COLOR_FULL = Color("2ee6ff")
-const COLOR_EMPTY = Color("2a2540")
+const HEART_TEXTURE = preload("res://Sprites/heart.png")
+const CELL_SIZE = Vector2(16, 16)
+const COLOR_FULL = Color.WHITE
+const COLOR_EMPTY = Color("593333")
 
 var player = null
 var cells = []
@@ -19,7 +20,7 @@ func _process(_delta):
 		_rebuild_cells()
 	
 	for i in cells.size():
-		cells[i].color = COLOR_FULL if i < player.health else COLOR_EMPTY
+		cells[i].self_modulate = COLOR_FULL if i < player.health else COLOR_EMPTY
 		
 	charge_bar.max_value = player.max_charge
 	charge_bar.value = player.charge
@@ -29,7 +30,10 @@ func _rebuild_cells():
 		c.queue_free()
 	cells.clear()
 	for i in player.max_health:
-		var cell = ColorRect.new()
+		var cell = TextureRect.new()
+		cell.texture = HEART_TEXTURE
+		cell.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		cell.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		cell.custom_minimum_size = CELL_SIZE
 		cell_box.add_child(cell)
 		cells.append(cell)

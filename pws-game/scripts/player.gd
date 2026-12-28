@@ -243,6 +243,24 @@ func take_damage(amount, from_pos):
 	if health <= 0:
 		die()
 
+func respawn_at(spawn_position: Vector2, invincibility_duration: float, damage_amount: int):
+	if invincible_timer <= 0.0:
+		health -= damage_amount
+		if health <= 0:
+			die()
+			return
+		invincible_timer = maxf(invincibility_duration, 0.0)
+
+	global_position = spawn_position
+	velocity = Vector2.ZERO
+	state = State.NORMAL
+	hurt_timer = 0.0
+	hurt_knockback = 0.0
+	recoil_velocity = 0.0
+	launch_vx = 0.0
+	attack_timer = 0.0
+	end_attack()
+
 func die():
 	print("Player died")
 	health = max_health

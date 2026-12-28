@@ -6,7 +6,7 @@
 script = ExtResource("1_ahhtf")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=565766721]
-offset_right = 40.0
+offset_right = 190.0
 offset_bottom = 40.0
 theme_override_constants/margin_left = 0
 theme_override_constants/margin_top = 0
