@@ -7,7 +7,8 @@ var current_room = null
 var changing = false
 
 func _ready():
-	change_room("res://scenes/main.tscn", "Spawn_Left")
+	GameState.load_game(GameState.slot)
+	change_room(GameState.room_path, GameState.spawn_name)
 	
 func change_room(room_path: String, spawn_name: String):
 	if changing:

@@ -27,7 +27,6 @@ func _physics_process(delta):
 	move_and_slide()
 	
 	for body in contact_area.get_overlapping_bodies():
-		print("Touching: ", body.name)
 		if body.is_in_group("player") and body.has_method("take_damage"):
 			body.take_damage(contact_damage, global_position)
 

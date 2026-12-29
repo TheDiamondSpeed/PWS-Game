@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-const HEART_TEXTURE = preload("res://Sprites/heart.png")
+const HEART_TEXTURE = preload("res://art/heart.png")
 const CELL_SIZE = Vector2(16, 16)
 const COLOR_FULL = Color.WHITE
 const COLOR_EMPTY = Color("593333")

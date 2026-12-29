@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dp8t0yv2cmvx0"]
+
+[ext_resource type="Script" uid="uid://buewl7g87yc1" path="res://game/main.gd" id="1_glms7"]
+[ext_resource type="PackedScene" uid="uid://cm2ambmi3p71g" path="res://player/player.tscn" id="2_udu3i"]
+[ext_resource type="PackedScene" uid="uid://4aeqpogujjpl" path="res://ui/hud.tscn" id="3_hud"]
+
+[node name="Node" type="Node" unique_id=1097665268]
+script = ExtResource("1_glms7")
+
+[node name="World" type="Node2D" parent="." unique_id=727315011]
+
+[node name="Player" parent="." unique_id=299724525 instance=ExtResource("2_udu3i")]
+
+[node name="HUD" parent="." unique_id=67456306 instance=ExtResource("3_hud")]

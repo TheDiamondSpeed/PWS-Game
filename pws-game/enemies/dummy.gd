@@ -2,7 +2,7 @@ extends StaticBody2D
 
 var health = 100
 
-func take_damage(amount, from_pos):
+func take_damage(amount, _from_pos):
 	var start_x = position.x
 	var shake = create_tween()
 	shake.tween_property(self, "position:x", start_x + 3, 0.03)
