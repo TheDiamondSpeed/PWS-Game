@@ -226,7 +226,7 @@ func die():
 	attack_timer = 0.0
 	end_attack()
 	var main = get_tree().current_scene
-	main.call_deferred("change_room", main.current_room.scene_file_path, "Spawn_Left")
+	main.call_deferred("change_room", GameState.room_path, GameState.spawn_name)
 
 func try_dash():
 	if not GameState.has_ability("dash"):

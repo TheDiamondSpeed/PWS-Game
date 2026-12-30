@@ -28,7 +28,7 @@ func save_path(number):
 func save_game():
 	var data = {"room_path": room_path, "spawn_name": spawn_name, "abilities": abilities}
 	var file = FileAccess.open(save_path(slot), FileAccess.WRITE)
-	file.storage_string(JSON.stringify(data))
+	file.store_string(JSON.stringify(data))
 	
 func load_game(number):
 	slot = number
