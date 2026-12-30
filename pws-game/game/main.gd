@@ -56,3 +56,7 @@ func set_camera_limits(room):
 	
 	cam.reset_smoothing()
 	print("Room rect: ", rect, " limits: ", cam.limit_left, " ", cam.limit_right, " ", cam.limit_top, " ", cam.limit_bottom)
+
+func _unhandled_input(event):
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().change_scene_to_file("res://ui/menu.tscn")

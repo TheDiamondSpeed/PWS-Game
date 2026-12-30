@@ -6,6 +6,7 @@
 size = Vector2(16, 32)
 
 [node name="SavePoint" type="Area2D" unique_id=103532210]
+collision_mask = 4
 script = ExtResource("1_0fvnq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1351914150]
