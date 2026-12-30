@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dbklnyb2yj6so" path="res://art/tiles.png" id="1_tiles"]
 [ext_resource type="PackedScene" uid="uid://dy5qs1gws3taq" path="res://enemies/dummy.tscn" id="2_dummy"]
 [ext_resource type="PackedScene" uid="uid://cavm7boloaf1k" path="res://objects/save_point.tscn" id="3_l6miq"]
+[ext_resource type="PackedScene" uid="uid://dbyx3qiw5wdyp" path="res://objects/door.tscn" id="4_xvxof"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1"]
 texture = ExtResource("1_tiles")
@@ -33,3 +34,11 @@ position = Vector2(640, 272)
 
 [node name="SavePoint" parent="." unique_id=103532210 instance=ExtResource("3_l6miq")]
 position = Vector2(400, 272)
+
+[node name="Door" parent="." unique_id=1840204883 instance=ExtResource("4_xvxof")]
+position = Vector2(160, 272)
+target_room = "uid://djn1gvjrnrqou"
+target_spawn = "Spawn_Door"
+
+[node name="Spawn_Burrow" type="Marker2D" parent="." unique_id=1254647832]
+position = Vector2(160, 272)
