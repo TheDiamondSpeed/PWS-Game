@@ -54,8 +54,6 @@ func _ready():
 	attack_hitbox.monitoring = false
 	attack_visual.visible = false
 	attack_hitbox.body_entered.connect(_on_attack_hit)
-	GameState.unlock("dash")
-	charge = max_charge
 
 func _physics_process(delta):
 	_tick_timers(delta)

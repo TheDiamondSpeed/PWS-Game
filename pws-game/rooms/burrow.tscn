@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dbklnyb2yj6so" path="res://art/tiles.png" id="1_ijukx"]
 [ext_resource type="PackedScene" uid="uid://dbyx3qiw5wdyp" path="res://objects/door.tscn" id="2_jp2w5"]
+[ext_resource type="PackedScene" uid="uid://pyxket6g1met" path="res://objects/npc.tscn" id="3_ijukx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1"]
 texture = ExtResource("1_ijukx")
@@ -28,13 +29,12 @@ tile_set = SubResource("TileSet_1")
 position = Vector2(64, 224)
 target_room = "uid://dmi8ypue1yl43"
 target_spawn = "Spawn_Burrow"
+prompt = "Exit"
 
 [node name="Spawn_Door" type="Marker2D" parent="." unique_id=1758385222]
 position = Vector2(64, 224)
 
-[node name="NPC" type="ColorRect" parent="." unique_id=274285675]
-offset_left = 334.0
-offset_top = 208.0
-offset_right = 350.0
-offset_bottom = 240.0
-color = Color(0.41568628, 1, 0, 1)
+[node name="NPC" parent="." unique_id=2009853815 instance=ExtResource("3_ijukx")]
+position = Vector2(352, 224)
+lines = Array[String](["Oh, you're awake. Took me a while to put you back together.", "That battery won't last. There's a work bench down the trail."])
+prompt = "Talk"

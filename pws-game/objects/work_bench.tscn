@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://cavm7boloaf1k"]
 
-[ext_resource type="Script" uid="uid://p1hxv3rb288m" path="res://objects/save_point.gd" id="1_0fvnq"]
+[ext_resource type="Script" uid="uid://p1hxv3rb288m" path="res://objects/work_bench.gd" id="1_ofu27"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u42g7"]
 size = Vector2(16, 32)
 
-[node name="SavePoint" type="Area2D" unique_id=103532210]
+[node name="WorkBench" type="Area2D" unique_id=103532210]
 collision_mask = 4
-script = ExtResource("1_0fvnq")
+script = ExtResource("1_ofu27")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1351914150]
 shape = SubResource("RectangleShape2D_u42g7")

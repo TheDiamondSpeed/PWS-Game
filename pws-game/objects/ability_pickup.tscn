@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c7x5ity8y4pto"]
+
+[ext_resource type="Script" uid="uid://5drah6al015e" path="res://objects/ability_pickup.gd" id="1_o3aic"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u42g7"]
+size = Vector2(12, 12)
+
+[node name="AbilityPickup" type="Area2D" unique_id=2054902789]
+collision_mask = 4
+script = ExtResource("1_o3aic")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1327179217]
+shape = SubResource("RectangleShape2D_u42g7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=615643756]
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+color = Color(0, 0, 1, 1)

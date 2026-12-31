@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://cm2ambmi3p71g"]
 
 [ext_resource type="Script" uid="uid://dhpv1qu4tsbna" path="res://player/player.gd" id="1_g2els"]
-[ext_resource type="Texture2D" path="res://art/player.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://ck0ico14m8kkk" path="res://art/player.png" id="2_g2els"]
+[ext_resource type="Script" uid="uid://b02tdpjq0avlx" path="res://player/blaster.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://ceqrmhrlh2aus" path="res://player/safe_spot.gd" id="4_yw30f"]
+[ext_resource type="Script" uid="uid://bjua12sr3x7jj" path="res://player/discharge.gd" id="5_qjkh3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u42g7"]
 size = Vector2(14, 30)
@@ -36,3 +39,12 @@ offset_top = -8.0
 offset_right = 10.0
 offset_bottom = 8.0
 color = Color(0.18039216, 0.9019608, 1, 1)
+
+[node name="Blaster" type="Node" parent="." unique_id=1151366579]
+script = ExtResource("3_g1dw6")
+
+[node name="SafeSpot" type="Node" parent="." unique_id=882433549]
+script = ExtResource("4_yw30f")
+
+[node name="Discharge" type="Node" parent="." unique_id=540684811]
+script = ExtResource("5_qjkh3")

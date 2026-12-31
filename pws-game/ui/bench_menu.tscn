@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cmtjvd466iutg"]
+
+[ext_resource type="Script" uid="uid://dgx5yidrxmxvb" path="res://ui/bench_menu.gd" id="1_0y3il"]
+
+[node name="BenchMenu" type="CanvasLayer" unique_id=2047850401]
+layer = 2
+script = ExtResource("1_0y3il")

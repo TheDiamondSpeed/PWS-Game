@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dd43wl4rjktp1"]
+
+[ext_resource type="Script" uid="uid://cxxlpxuhtki7w" path="res://enemies/flyer.gd" id="1_muvvv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u42g7"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eu0un"]
+size = Vector2(16, 16)
+
+[node name="Flyer" type="CharacterBody2D" unique_id=1677877503]
+collision_layer = 2
+script = ExtResource("1_muvvv")
+max_health = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1280916054]
+shape = SubResource("RectangleShape2D_u42g7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=322219850]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(0.7323323, 0.00040949642, 0.732327, 1)
+
+[node name="ContactArea" type="Area2D" parent="." unique_id=1711723810]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=639565882]
+shape = SubResource("RectangleShape2D_eu0un")
