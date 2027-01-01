@@ -79,4 +79,3 @@ position = Vector2(1024, 272)
 position = Vector2(1880, 256)
 gate_left = -336.0
 gate_right = 160.0
-max_health = 10
