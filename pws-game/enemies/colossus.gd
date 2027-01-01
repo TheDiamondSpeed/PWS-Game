@@ -18,6 +18,12 @@ var last := -1
 var fist = preload("res://enemies/fist.gd").new()
 var ring = Polygon2D.new()
 
+@export var gate_left := -300.0
+@export var gate_right := 200.0
+var awake := false
+var waking := false
+var dying := false
+
 func _ready():
 	super()
 	if GameState.has_ability("discharge"):
@@ -34,17 +40,28 @@ func _ready():
 	ring.color = Color(0.5, 0.8, 1.0, 0.4)
 	ring.visible = false
 	add_child(ring)
+	$ColorRect.visible = false
+	fist.visible = false
+	contact_area.collision_mask = 0
 
 func rest_spot():
 	return global_position + Vector2(side * 44, -8)
 
 func _behavior(delta):
+	velocity.x = 0
+	if dying:
+		return
 	timer -= delta * (1.35 if angry else 1.0)
 	velocity.x = 0
 	var player = get_tree().get_first_node_in_group("player")
 	if not player:
 		return
 	var offset = player.global_position.x - global_position.x
+	if not awake:
+		var distance = player.global_position.x - global_position.x
+		if not waking and distance > gate_left + 32 and distance < gate_right - 32:
+			intro(player)
+		return
 	var low = global_position.y + 16
 	match state:
 		State.WAIT:
@@ -114,6 +131,73 @@ func _behavior(delta):
 				$ColorRect.position.x = -24
 				change(State.RETURN, 0.0, Color.SLATE_GRAY)
 
+func intro(player):
+	waking = true
+	add_gate(gate_left)
+	add_gate(gate_right)
+	if "colossus_intro" in GameState.collected:
+		await assemble(0.6)
+	else:
+		GameState.collected.append("colossus_intro")
+		await shake(player.get_node("Camera2D"), 1.2)
+		await assemble(2.0)
+		await show_name()
+	awake = true
+	timer = 1.0
+	contact_area.collision_mask = 4
+
+func add_gate(x):
+	var gate = StaticBody2D.new()
+	gate.top_level = true
+	var shape = CollisionShape2D.new()
+	shape.shape = RectangleShape2D.new()
+	shape.shape.size = Vector2(16, 128)
+	gate.add_child(shape)
+	var rect = ColorRect.new()
+	rect.size = Vector2(16, 128)
+	rect.position = Vector2(-8, -64)
+	rect.color = Color.SADDLE_BROWN
+	gate.add_child(rect)
+	gate.position = global_position + Vector2(x, -32)
+	call_deferred("add_child", gate)
+
+func shake(camera, time):
+	for i in int(time / 0.05):
+		camera.offset = Vector2(randf_range(-3, 3), randf_range(-3, 3))
+		await get_tree().create_timer(0.05, false).timeout
+	camera.offset = Vector2.ZERO
+
+func assemble(time):
+	var pieces = []
+	for i in 40:
+		var piece = ColorRect.new()
+		piece.top_level = true
+		piece.color = [Color.SLATE_GRAY, Color.DIM_GRAY, Color.SADDLE_BROWN].pick_random()
+		piece.size = Vector2(8, 8)
+		piece.position = global_position + Vector2(randf_range(-160, 160), 24)
+		add_child(piece)
+		pieces.append(piece)
+		var end = global_position + Vector2(randf_range(-24, 16), randf_range(-32, 24))
+		create_tween().tween_property(piece, "position", end, time * 0.6).set_delay(randf() * time * 0.4).set_trans(Tween.TRANS_BACK)
+	await get_tree().create_timer(time, false).timeout
+	for piece in pieces:
+		piece.queue_free()
+	$ColorRect.visible = true
+	fist.visible = true
+
+func show_name():
+	var layer = CanvasLayer.new()
+	var title = Label.new()
+	title.text = "SCRAP COLOSSUS"
+	title.add_theme_font_size_override("font_size", 24)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	layer.add_child(title)
+	add_child(layer)
+	title.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	title.position.y = 60
+	await get_tree().create_timer(1.5, false).timeout
+	layer.queue_free()
+
 func pick_attack(player):
 	var options = [0, 1, 2]
 	if angry:
@@ -164,9 +248,11 @@ func change(new_state, time, color):
 	fist.rect.color = color
 
 func take_damage(amount, from_pos):
-	if state != State.STUCK:
+	if dying or state != State.STUCK:
 		return
 	super(amount, from_pos)
+	if dying:
+		return
 	taken += amount
 	if not angry and health <= max_health / 2.0:
 		angry = true
@@ -176,10 +262,54 @@ func take_damage(amount, from_pos):
 		change(State.RETURN, 0.0, Color.SLATE_GRAY)
 
 func _on_death():
+	dying = true
+	contact_area.collision_mask = 0
+	ring.visible = false
+	$ColorRect.position.x = -24
+	for child in get_children():
+		if child.has_method("_physics_process") and child is Node2D and child != fist:
+			child.queue_free()
+	var player = get_tree().get_first_node_in_group("player")
+	player.invincible_timer = 10.0
+	await get_tree().create_timer(0.5, false).timeout
+	sparks()
+	await shake(player.get_node("Camera2D"), 1.6)
+	create_tween().tween_property(fist, "global_position", Vector2(fist.global_position.x, global_position.y + 16), 0.3).set_ease(Tween.EASE_IN)
+	await get_tree().create_timer(0.8, false).timeout
+	fall_apart()
+	await get_tree().create_timer(2.0, false).timeout
 	var pickup = preload("res://objects/ability_pickup.tscn").instantiate()
 	pickup.ability = "discharge"
 	pickup.prompt = "Take"
 	pickup.message = "You got Discharge!"
-	pickup.position = position + Vector2(0, 26)
-	get_parent().call_deferred("add_child", pickup)
-	super()
+	pickup.position = position + Vector2(0, -70)
+	get_parent().add_child(pickup)
+	var drop = pickup.create_tween()
+	drop.tween_property(pickup, "position", position + Vector2(0, 26), 2.0).set_trans(Tween.TRANS_SINE)
+	await drop.finished
+	queue_free()
+
+func sparks():
+	for i in 30:
+		var spark = ColorRect.new()
+		spark.color = Color.CYAN
+		spark.size = Vector2(3, 3)
+		spark.position = Vector2(randf_range(-24, 24), randf_range(-32, 32))
+		add_child(spark)
+		var fly = spark.create_tween()
+		fly.tween_property(spark, "position", spark.position * 2.5, 0.3)
+		fly.tween_callback(spark.queue_free)
+		await get_tree().create_timer(0.05, false).timeout
+
+func fall_apart():
+	$ColorRect.visible = false
+	fist.visible = false
+	fist.collision_layer = 0
+	for i in 40:
+		var piece = ColorRect.new()
+		piece.color = [Color.SLATE_GRAY, Color.DIM_GRAY, Color.SADDLE_BROWN].pick_random()
+		piece.size = Vector2(8, 8)
+		piece.position = position + Vector2(randf_range(-24, 16), randf_range(-32, 24))
+		get_parent().add_child(piece)
+		var end = Vector2(piece.position.x + randf_range(-50, 50), position.y + randf_range(20, 24))
+		piece.create_tween().tween_property(piece, "position", end, randf_range(0.5, 1.2)).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
