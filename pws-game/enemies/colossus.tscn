@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://e2cgdbbiym0q"]
+
+[ext_resource type="Script" uid="uid://7s1k5vr5o5ms" path="res://enemies/colossus.gd" id="1_g1xng"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u42g7"]
+size = Vector2(48, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eu0un"]
+size = Vector2(48, 64)
+
+[node name="Colossus" type="CharacterBody2D" unique_id=1677877503]
+collision_layer = 2
+script = ExtResource("1_g1xng")
+max_health = 40
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1280916054]
+shape = SubResource("RectangleShape2D_u42g7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=322219850]
+offset_left = -24.0
+offset_top = -32.0
+offset_right = 24.0
+offset_bottom = 32.0
+color = Color(1, 0, 0, 1)
+
+[node name="ContactArea" type="Area2D" parent="." unique_id=1711723810]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=639565882]
+shape = SubResource("RectangleShape2D_eu0un")
